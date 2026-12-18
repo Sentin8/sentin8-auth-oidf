@@ -6,7 +6,7 @@
 // (client_id_prefix=x509_hash + request_uri_signed + haip; the dc_api rows
 // add web-origin + request_uri_unsigned and a multisigned row), serves it
 // over the request_uri (direct_post) or the browser API (dc_api), and
-// waits for the wallet's response. OUR WALLET (wallet8-holder) is the SUT:
+// waits for the wallet's response. OUR WALLET (example-holder) is the SUT:
 //   POST /v1/presentation/resolve - the request object fetch/verify +
 //     DCQL evaluation against the holder's vault
 //   POST /v1/presentation/present - the vp_token build + delivery per
@@ -172,7 +172,7 @@ function intakeClientBlock(): Record<string, unknown> | undefined {
     /* empty */
   }
   // The redirect_uri MUST equal the one the holder's PAR actually
-  // pushes (the service-registration's redirect for wallet8-holder -
+  // pushes (the service-registration's redirect for example-holder -
   // the vci-wallet alias's callback); the mock AS 400s a mismatch
   // ("redirect_uri does not match the registered redirect_uri").
   const holderRedirect = process.env.WALCERT_HOLDER_REDIRECT_URI

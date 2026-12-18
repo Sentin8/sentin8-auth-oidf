@@ -31,8 +31,8 @@ Two implementations are published:
 
 - **`Sentin8 v1.0`** — the OpenID Provider (OP) and FAPI profiles served by
   `Sentin8:Auth`.
-- **`Wallet8 1.0`** — the OpenID4VC wallet and issuer roles served by
-  `Wallet8`.
+- **`Example 1.0`** — the OpenID4VC wallet and issuer roles served by
+  `Example`.
 
 **Read the numbers this way:** only **5** of the 127 open cells are gaps in
 the code we already ship. The other **122** are two separate programmes —
@@ -336,7 +336,7 @@ endpoint.
 | **`sentin8-auth-client`** | `sentin8-sdk/identity/auth-client/src/lib.rs` (1,785 lines) | Generic OIDC/OAuth client: discovery, `authorize_url` with PKCE-S256, `exchange_code`, `refresh_token`, `revoke_token`, `introspect_token`, `verify_token` (JWKS-backed), `user_info` | **Partial** — no `nonce` on authorize, no `at_hash`/`c_hash`/`s_hash` validation, no `iss` validation, no id_token decryption, no logout. `verify_token` checks signature + `exp` only |
 | **`sentin8-sdk-identity-fapi`** | `sentin8-sdk/identity/fapi/src/` (1,985 lines, 8 files) | Full FAPI RP stack: PAR push, JAR request objects, DPoP proofs with nonce, JARM validation, mTLS aliases, `private_key_jwt` client assertions, discovery, JWKS cache | **Strong — closest to certifiable.** This is the crate the FAPI RP cells would certify |
 | **`sentin8-bff`** | `sentin8-bff/src/handlers.rs` | Production RP: `/auth/login` → authorize with PKCE + state cookie, `/auth/callback` → `exchange_code` | **Works, not conformant** — an app surface, not a test harness |
-| `wallet8` / `wallet8-sdk` | separate vertical repo | OID4VP/OID4VCI **wallet** role (already certified) | n/a — wallet role ≠ RP role |
+| `example` / `example-sdk` | separate vertical repo | OID4VP/OID4VCI **wallet** role (already certified) | n/a — wallet role ≠ RP role |
 
 ## 4.2 The structural inversion that drives all the sizing
 
@@ -428,26 +428,26 @@ non-jurisdiction RP cells** — that is the leverage.
 | Headless harness crate | ❌ | **new**, ~1 crate |
 | Playwright fixture for RP mode | ❌ | **new**, ~1 fixture |
 
-### Why openfin8 matters here
+### Why example matters here
 
 `sentin8-auth/DESIGN.md` §9a.1 says *"RP-role certification belongs to
 relying parties, not the OP/issuer/verifier platform"* — and that is correct
-about **who certifies**. openfin8 is the relying party:
+about **who certifies**. example is the relying party:
 
-- `openfin8-eopenca` — *"the open-finance **Data Recipient** demo app"*
+- `example-eopenca` — *"the open-finance **Data Recipient** demo app"*
   (a data recipient **is** a relying party)
-- `openfin8-core/src/handlers.rs` runs the OAuth client: PAR push with
+- `example-core/src/handlers.rs` runs the OAuth client: PAR push with
   PKCE-S256, `/fdx/consents/callback` code exchange with a DPoP proof
-- `openfin8-uk` / `openfin8-au` ceremony modules build the jurisdiction
+- `example-uk` / `example-au` ceremony modules build the jurisdiction
   request objects (`response_type: "code id_token"` + nonce; CDR PAR shape)
 
 The reusable client libraries live in the platform SDK
 (`sentin8-sdk/identity/auth-client`, `sentin8-sdk/identity/fapi` — the
 latter a near-complete FAPI RP stack).
 
-**The blocker: openfin8 validates no id_tokens.** Grepping every `.rs` file
-in openfin8 for `id_token` outside response-type literals returns **4 hits,
-all strings/assertions**. There is **zero** id_token validation. openfin8 is
+**The blocker: example validates no id_tokens.** Grepping every `.rs` file
+in example for `id_token` outside response-type literals returns **4 hits,
+all strings/assertions**. There is **zero** id_token validation. example is
 an OAuth recipient, not an OIDC RP. Missing: id_token
 signature/`aud`/`iss`/`nonce`/`at_hash`/`c_hash` validation, id_token JWE
 decryption, RP-initiated logout, front-channel logout iframe, back-channel
@@ -531,7 +531,7 @@ D6  FAPI-CIBA RP BR-OF                    S   2 d    → +1 cell
 |---|---|---|
 | **Code we ship is 5 cells short** | 5 | 4 = one DPoP fix + one spec; 1 = a filing we forgot |
 | **Jurisdiction OP** | 50 | 15 = close as superseded; 8 = ~1.5 wk claims work; 25 = market-driven product work |
-| **RP role** | 72 | 16 = close as superseded; 31 = ~11 wk (openfin8 owns it); 25 = nearly free after the 31 |
+| **RP role** | 72 | 16 = close as superseded; 31 = ~11 wk (example owns it); 25 = nearly free after the 31 |
 
 ### What to do, in order
 
@@ -546,7 +546,7 @@ D6  FAPI-CIBA RP BR-OF                    S   2 d    → +1 cell
 
 After steps 1–2 the platform holds **every non-jurisdictional OP-side
 catalog cell (50/50)**, with 122 remaining cells being RP-role (72) and
-jurisdiction overlays (50) — both owned by openfin8 / market decisions
+jurisdiction overlays (50) — both owned by example / market decisions
 rather than platform gaps.
 
 ### Open questions
