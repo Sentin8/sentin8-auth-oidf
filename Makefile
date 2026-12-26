@@ -117,5 +117,5 @@ oid4vp: FAMILY_ENV := cert-vp
 oid4vp: ## OID4VP verifier (HAIP + plain plans)
 	@$(call with_family_env,pnpm run test:oid4vp)
 
-clean: ## Remove exported results + scratch/run dirs (.run .run/logs .tmp)
-	@rm -rf results .run .run/logs .tmp
+clean: ## Remove exported results + scratch/run dirs (logs tmp .tmp)
+	@rm -rf results logs tmp .tmp

@@ -145,7 +145,7 @@ function seededFapiTlsSections(): { mtls?: { cert: string; key: string; ca?: str
   const keyB64 = keyPem.replace(/-----(BEGIN|END) [A-Z ]+-----/g, '').replace(/\s+/g, '');
   const keyB642 = keyPem2.replace(/-----(BEGIN|END) [A-Z ]+-----/g, '').replace(/\s+/g, '');
   const caPem = readFileSync(process.env.SENTIN8_TLS_CA_PEM!
-    ?? join(resultsDir(), '..', '..', '..', '.run', 'secrets', 'acme-ca', 'root-ca.crt'), 'utf8');
+    ?? join(process.env.SENTIN8_STATE_DIR ?? join(homedir(), '.sentin8'), 'secrets', 'acme-ca', 'root-ca.crt'), 'utf8');
   return {
     mtls: { cert: certB64, key: keyB64, ca: caPem },
     mtls2: { cert: certB642, key: keyB642, ca: caPem },

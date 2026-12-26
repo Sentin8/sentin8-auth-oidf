@@ -18,12 +18,15 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { homedir } from 'node:os';
 
 /** Variables read from the tree root `.env` by this suite. */
 const DOTENV_VARS = [
   'SENTIN8_DOMAIN',
   'SENTIN8_REPO_ROOT',
   'SENTIN8_SENTIN8_AUTH_URL',
+  'SENTIN8_STATE_DIR',
+  'SENTIN8_SECRETS_DIR',
   // The fleet's TLS posture vars ride the SAME `.env` the rig boots
   // from (DESIGN §9a.2 item 3 - the suite-visible posture), so every
   // CLI subprocess this harness spawns (the rotate-keys operator
@@ -73,7 +76,8 @@ loadDotenv();
 // rig-posture calls (launcher parity: the CLI derives the same fallback
 // itself, but exporting it keeps the subprocess contract explicit).
 {
-  const ca = join(repoRoot(), '.run', 'secrets', 'acme-ca', 'root-ca.crt');
+  const stateHome = process.env.SENTIN8_STATE_DIR ?? join(homedir(), '.sentin8');
+  const ca = join(stateHome, 'secrets', 'acme-ca', 'root-ca.crt');
   if (existsSync(ca) && process.env.SENTIN8_TLS_CA_PEM === undefined) {
     process.env.SENTIN8_TLS_CA_PEM = ca;
   }
@@ -275,7 +279,7 @@ export const CERT_USER = certUser();
 // the PLATFORM root CA (the rig's leaf chains to it). The env var must be
 // present BEFORE Node boots (TLS init reads it at process start), so:
 //  - the recommended launch sets NODE_TLS_REJECT_UNAUTHORIZED=0 or
-//    NODE_EXTRA_CA_CERTS=<tree>/.run/secrets/acme-ca/root-ca.crt (the
+//    NODE_EXTRA_CA_CERTS=~/.sentin8/secrets/acme-ca/root-ca.crt (the
 //    Makefile targets do), AND
 //  - this module also disables TLS verification in-process for the
 //    RIG-ONLY stack (suite nginx + auth + acme all chain to the rig CA).

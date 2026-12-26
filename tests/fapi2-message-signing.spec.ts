@@ -91,7 +91,7 @@ function seededFapiClients(cell: string, includeOpenid = true): { client: FapiCl
         const keyPem = text.match(/mtls_key_pem\(main\)=([\s\S]*?)-----END PRIVATE KEY-----/)?.[1];
         const keyPem2 = text.match(/mtls_key_pem\(second\)=([\s\S]*?)-----END PRIVATE KEY-----/)?.[1];
         const caPem = readFileSync(process.env.SENTIN8_TLS_CA_PEM!
-          ?? join(resultsDir(), '..', '..', '..', '.run', 'secrets', 'acme-ca', 'root-ca.crt'), 'utf8');
+          ?? join(process.env.SENTIN8_STATE_DIR ?? join(homedir(), '.sentin8'), 'secrets', 'acme-ca', 'root-ca.crt'), 'utf8');
         if (!certB64 || !certB642 || !keyPem || !keyPem2) return null;
         const keyB64 = keyPem
           .replace(/-----(BEGIN|END) [A-Z ]+-----/g, '')
@@ -177,7 +177,7 @@ function seededFapiMtlsClients(crossDpop: boolean, includeOpenid = true): { clie
   // them; the CA decodes as the (self-signed) chain root - the rig's
   // Acme root covers the self-signed thumbprint checks in the OP.
   const caPem = readFileSync(process.env.SENTIN8_TLS_CA_PEM!
-    ?? join(resultsDir(), '..', '..', '..', '.run', 'secrets', 'acme-ca', 'root-ca.crt'), 'utf8');
+    ?? join(process.env.SENTIN8_STATE_DIR ?? join(homedir(), '.sentin8'), 'secrets', 'acme-ca', 'root-ca.crt'), 'utf8');
   // The suite wants SEPARATE TLS credential sections per client
   // (mtls.* for client 1, mtls2.* for client 2 - no shared private
   // keys); the ca rides both.
