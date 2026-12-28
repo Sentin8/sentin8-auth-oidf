@@ -680,7 +680,7 @@ async function runModuleOnPage(
   // pre-authorized codes it hands out are single-use). The waits key on
   // the SUITE's LOG ENTRY IDs: the suite re-parks the same endpoint per
   // wallet role (the multiple-clients module parks twice - client1 then
-  // client2, OFFERHOOK2-1) re-emitting the marker under a NEW entry id.
+  // client2) re-emitting the marker under a NEW entry id.
   // A COUNT comparison collides with the /api/log's bounded window (the
   // entries rotate out, the count DROPS, the hook re-fires forever - the
   // battery-11 offer storm, ~19 submissions in 60s until the suite's
@@ -690,7 +690,7 @@ async function runModuleOnPage(
   // forever must not hold the alias hostage).
   const offerServedIds = new Map<string, Set<string>>();
   const OFFER_SUBMISSION_CAP = 3;
-  // The WALCERT-1 wallet campaign's served issuer ledger: one drive per
+  // The wallet campaign's served issuer ledger: one drive per
   // exposed mock-issuer (a re-park under the same module carries a FRESH
   // credential_issuer per the suite's unique fake-PID convention).
   const walletServedIssuers = new Map<string, Set<string>>();
@@ -809,7 +809,7 @@ async function runModuleOnPage(
     // an unexpected incoming request (the battery-10 hook misfire).
     // The SERVED-MARKER-ID comparison: the suite logs the parking
     // entry EVERY time the module parks (the multiple-clients module
-    // parks twice - client1 then client2, OFFERHOOK2-1), each under a
+    // parks twice - client1 then client2), each under a
     // NEW log entry id. Submit once per UNSERVED marker id; the bounded
     // /api/log window rotates entries out (the count comparison re-fired
     // on rotation), but a served ID is never re-served.
@@ -878,7 +878,7 @@ async function runModuleOnPage(
         logStep(`  offer hook failed: ${(e as Error).message.slice(0, 160)}`);
       }
     }
-    // The WALCERT-1 wallet campaign (the CLIENT-side drive): the wallet
+    // The wallet campaign (the CLIENT-side drive): the wallet
     // plan's module parks WAITING having exposed its MOCK-ISSUER env
     // strings (credential_issuer / metadata urls / config hint) in the
     // runner record's `exposed` block - the offer URL is NOT carried
@@ -1542,7 +1542,7 @@ async function runModuleOnPage(
           // surface the module asks to see; a blank placeholder closes
           // the question with an image that answers nothing.
           //
-          // CONFFIX-1 (CIBA 3.1.2 - the binding-message display): a
+          // (CIBA 3.1.2 - the binding-message display): a
           // pending binding-message confirmation whose browser sits on
           // about:blank (the approval hook below drove the API path and
           // never visited the user-facing page) is resolved by DRIVING
@@ -1550,7 +1550,7 @@ async function runModuleOnPage(
           // binding message to the authenticating user - and
           // screenshotting THAT. A blank upload would close the module
           // as a hollow REVIEW with an image that answers nothing
-          // (CONFFIX-1: the about:blank class).
+          // (the about:blank class).
           const confirmMsg = String(e?.msg ?? '');
           const wantsBindingMessage = /binding message/i.test(confirmMsg);
           if (wantsBindingMessage && cibaApproval) {
@@ -1585,7 +1585,7 @@ async function runModuleOnPage(
               }
             }
           }
-          // OIDF-VPPAGE-1 (OID4VP - the verifier success page): the suite's
+          // (OID4VP - the verifier success page): the suite's
           // ExpectVerifierSuccessfulVerificationPage wants a screenshot of a
           // page DISPLAYING the verified credential's contents. The
           // wallet-side drive is pure API (the parked page sits on
@@ -1599,7 +1599,7 @@ async function runModuleOnPage(
           // still the honest screenshot of the completed flow.
           const confirmMsg2 = String(e?.msg ?? '');
           const wantsVerifierSuccess = /successfully verified the presented credential/i.test(confirmMsg2);
-          // OIDF-VPPAGE-2 (OID4VP - the verifier REJECTION page): the
+          // (OID4VP - the verifier REJECTION page): the
           // suite's ExpectVerifierRejectedPresentationPage demands "a
           // screenshot showing that the verifier reported the presented
           // credential as invalid / rejected the presentation". Rendering
@@ -1749,7 +1749,7 @@ async function runModuleOnPage(
     // (POST /api/runner/<instance>). Phase B then fetches the JWKS
     // again and finds the new key.
     //
-    // CONFFIX-1 (standards-based rotation): the platform key rotation is
+    // (standards-based rotation): the platform key rotation is
     // the RFC 8628 DEVICE-FLOW grant carried out by the certification
     // tenant's own user - the harness signs in as cert-user (the same
     // POST /v1/sign-in the CIBA hook uses), drives the device approval

@@ -21,7 +21,7 @@ auth DESIGN §9a.10/§9a.11 campaign rules:
   log lines fire once per module (repeats flush as `(xN)` counts at
   the terminal check), and a missing harness wire is a hard battery
   violation, not an info (auth DESIGN §9a.2, the rig's honesty
-  contract; SKIPFIX-1).
+  contract).
 
 ## Certification tests
 

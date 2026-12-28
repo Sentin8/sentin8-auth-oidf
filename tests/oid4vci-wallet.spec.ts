@@ -175,14 +175,14 @@ test.beforeAll(async () => {
   (config.server as Record<string, unknown>).jwks = jwks;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   (config as Record<string, unknown>).server_jwks = jwks;
-  // The WALCERT-1 campaign (the CLIENT-side wiring): when WALCERT_HOLDER_URL
+  // The campaign (the CLIENT-side wiring): when WALCERT_HOLDER_URL
   // is exported, THE HOLDER is the system-under-test and the suite plays the
   // MOCK ISSUER - the plan config's client block becomes the holder's real
   // published identity (its client_id + JWK; the suite validates every
   // request the holder's SDK makes), and the runner's wallet-intake hook
   // drives the holder's orchestration endpoints with the suite-hosted offer.
   // Without the env the spec keeps its issuer-side form (the suite simulates
-  // the wallet client against OUR auth's landing - the WLT-1 shape).
+  // the wallet client against OUR auth's landing - the shape).
   const holderUrl = process.env.WALCERT_HOLDER_URL ?? '';
   const holderUserId = process.env.WALCERT_HOLDER_USER_ID ?? '';
   if (holderUrl) {
@@ -286,7 +286,7 @@ test.afterAll(async () => {
 });
 
 test('OID4VCI Wallet - run every module-variant to terminal', async ({ browser }) => {
-  // 3 HAIP cells x 2 formats (OIDF-VCIMDOC-1: sd_jwt_vc + mdoc) x (1
+  // 3 HAIP cells x 2 formats (sd_jwt_vc + mdoc) x (1
   // identity registration + up to 23 module-variants each) + the plain
   // plan: the campaign block doubles in the mdoc wave - 120 min covers
   // the matrix (the sd_jwt_vc-only campaign measured ~60m).
@@ -357,7 +357,7 @@ test('OID4VCI Wallet - run every module-variant to terminal', async ({ browser }
     });
     logStep(`attestation-identity registration: HTTP ${reg.status}`);
     expect(reg.status, 'the attester identity must register').toBe(200);
-    // The mdoc cells' trust anchor (OIDF-VCIMDOC-1): the suite's mock
+    // The mdoc cells' trust anchor the suite's mock
     // issuer signs the mdoc DS cert under its OWN IACA root ('/mdoc-
     // iaca-root.pem', CreateMdocCredentialForVCI) - resolve it LIVE so
     // the holder's vault verification anchors the suite-minted holding

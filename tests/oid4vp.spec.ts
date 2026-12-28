@@ -248,7 +248,7 @@ test.beforeAll(async ({ browser }) => {
   );
   planIds.push(haipPlan.id);
   logStep(`haip plan ${haipPlan.id}: ${haipPlan.modules.length} modules`);
-  // The ISO mDL verifier seat (OIDF-VPERMDL-1): the catalog's HAIP
+  // The ISO mDL verifier seat the catalog's HAIP
   // verifier plan carries BOTH credential formats
   // (VP1FinalVerifierCredentialFormat) - the second plan create swaps
   // the format axis to iso_mdl. The mdoc cells present the SUITE's

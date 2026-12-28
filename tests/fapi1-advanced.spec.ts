@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/fapi1-advanced.spec.ts - FAPI 1.0 Advanced final plan (OIDF-ALL-1:
+// tests/fapi1-advanced.spec.ts - FAPI 1.0 Advanced final plan (
 // the FULL 8-cell catalog matrix).
 //
 // The plan variant axes (the suite's FAPI1AdvancedFinalTestPlan):
@@ -153,7 +153,7 @@ function seededFapiTlsSections(): { mtls?: { cert: string; key: string; ca?: str
 }
 
 // The FAPI1 plan's FOUR variant axes - the FULL 8-cell catalog matrix
-// (OIDF-ALL-1): client_auth_type (private_key_jwt|mtls) x
+// client_auth_type (private_key_jwt|mtls) x
 // fapi_auth_request_method (by_value|pushed) x fapi_response_mode
 // (plain_response|jarm). One plan per cell; each cell runs the module
 // slices its axes select (the PAR family under pushed, the plain family
@@ -206,7 +206,7 @@ test('FAPI1 Advanced - run every module to terminal', async ({ browser }) => {
         continue;
       }
       // The expired-request_uri module parks in the suite's 600s expiry
-      // sleep before the browser round (F2EXPURI-1, battery-11: the same
+      // sleep before the browser round (battery-11: the same
       // margin the fapi2-signing spec applies - 960s proved zero margin
       // in the battery's last variant block; 1080s = 960 + the pad).
       const driveMs = /expired-request_uri/i.test(m.testModule) ? 1080_000 : undefined;

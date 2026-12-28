@@ -232,7 +232,7 @@ Catalog page: [https://openid.net/certification/certified-oid4vci-haip-final/](h
 |---|---|
 | OID4VCI-1.0+HAIP-1.0 Issuer mdoc issuer_initiated | **Open** |
 
-### Gap 1 — FAPI2 OP Client Credentials (4 cells) → story `OIDF-CCGRANT-1`
+### Gap 1 — FAPI2 OP Client Credentials (4 cells) → story ``
 
 The suite plan is one we already drive
 (`fapi2-security-profile-final-test-plan`), selected by the variant

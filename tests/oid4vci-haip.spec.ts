@@ -18,7 +18,7 @@
 // fapi_request_method=unsigned. The cert env's security profile must be
 // `vci_haip` (the seed's vci_haip case sets allow_client_attestation +
 // the trust-anchor PEM + the expected attestation iss). The battery
-// drives the FULL catalog matrix per OIDF-VCIMDOC-1: credential_format
+// drives the FULL catalog matrix per credential_format
 // (sd_jwt_vc + mdoc) x vci_authorization_code_flow_variant (the
 // FLOW_CELLS below) - 6 plans.
 //
@@ -154,7 +154,7 @@ const config: SuiteTestConfig = {
 
 const harnessBrowserBlock = standardBrowserAutomation();
 
-// The HAIP issuer plan's FLOW cells (OIDF-ALL-1): the plan's
+// The HAIP issuer plan's FLOW cells the plan's
 // vci_authorization_code_flow_variant axis (wallet_initiated |
 // issuer_initiated). The offer parameter variant
 // (vci_credential_offer_variant: by_value | by_reference) belongs to
@@ -171,7 +171,7 @@ const FLOW_CELLS = [
   { flow: 'issuer_initiated', offer: 'by_reference', label: 'issuer-initiated-by-reference' },
 ];
 
-// The credential-FORMAT cells (OIDF-VCIMDOC-1): the plan's
+// The credential-FORMAT cells the plan's
 // VCI1FinalCredentialFormat variant axis carries BOTH sd_jwt_vc and
 // mdoc in the certification catalog - the battery drives the full
 // matrix (format x flow). The mdoc cells ride the SAME surfaces (the
@@ -183,7 +183,7 @@ const FORMAT_CELLS = [
 ];
 
 // The per-format credential configuration the plan's vci.
-// credential_configuration_id names (OIDF-VCIMDOC-1: the suite's
+// credential_configuration_id names (the suite's
 // VCIEnsureResolvedCredentialConfigurationMatchesSelection rejects a
 // configuration whose format differs from the cell's format axis -
 // the mdoc cells therefore resolve the issuer's mso_mdoc
@@ -244,10 +244,10 @@ test('OID4VCI Issuer HAIP - run every module-variant to terminal', async ({ brow
   // The plan carries the FULL fapi2-security-profile module family (the
   // HAIP plan duplicates it under the haip fapi_profile) - the family's
   // expired-request_uri module alone rides the 600s suite sleep; with
-  // the F2EXPURI-1 margins the two-plan drive outgrew the 30m budget
+  // the margins the two-plan drive outgrew the 30m budget
   // (the battery-11 revalidation timed out at 1800s with the last fapi2
   // module still driving).
-  // 3 flow cells x 2 formats - doubled plan count: the F2EXPURI-1
+  // 3 flow cells x 2 formats - doubled plan count: the 
   // margins + the family's fapi2 module block both ride every plan, so
   // the cap scales with it (the sd_jwt_vc family alone measured 90m).
   test.setTimeout(10_800_000);
@@ -324,7 +324,7 @@ test('OID4VCI Issuer HAIP - run every module-variant to terminal', async ({ brow
       // DENY flow (consent/login cancel) exactly like the FAPI2 cells.
       // The expired-request_uri module parks in the suite's 600s expiry
       // sleep BEFORE the browser round - the default 600s window would
-      // expire mid-sleep (f2 spec pattern): 1080s for it (F2EXPURI-1 -
+      // expire mid-sleep (f2 spec pattern): 1080s for it (-
       // 960s proved zero margin in the battery's last variant block).
       const run = await runModule(suiteApi, browser, planId, m.testModule,
         { ...cellConfig, browser: browserAutomationFor(m.testModule) },

@@ -205,7 +205,7 @@ const FAPI2_BASE = {
   fapi_request_method: 'signed_non_repudiation',
   fapi_response_mode: 'jarm',
 };
-// The FULL catalog matrix (OIDF-ALL-1): sender_constrain x
+// The FULL catalog matrix sender_constrain x
 // client_auth_type (4 combinations) + the plain_oauth variant of the
 // primary cells.
 const VARIANTS = [
@@ -288,7 +288,7 @@ test('FAPI2 Message Signing - run every module-variant to terminal', async ({ br
       // long-sleep modules a 1080s window (600 sleep + browser rounds
       // + variant-creation/polling margin; battery-11: 960s proved ZERO
       // margin on the last variant block - the harness returned WAITING
-      // with auth already past the PAR push), F2EXPURI-1.
+      // with auth already past the PAR push),.
       const driveMs = /expired-request_uri/i.test(m.testModule) ? 1080_000 : undefined;
       const run = await runModule(suiteApi, browser, cellPlan, m.testModule,
         { ...config, ...cellClients, browser: browserAutomationFor(m.testModule) },

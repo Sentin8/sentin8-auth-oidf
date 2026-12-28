@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // tests/harness-honesty.spec.ts - the rig's honesty contract (auth DESIGN
-// 9a.2 + SKIPFIX-1), proven as unit-level coverage over the harness
+// 9a.2), proven as unit-level coverage over the harness
 // helpers that replaced the suite's running-test-page browser loop:
 //
 //   1. the skip-class log lines fire ONCE per module run (the WAITING
@@ -23,7 +23,7 @@ import { test, expect } from '@playwright/test';
 import { makeSkipDedupe, renderWalletErrorScreen } from '../fixtures/runner.js';
 import { logStep, stepLog } from '../fixtures/log.js';
 
-test.describe('SKIPFIX-1: the rig honesty contract', () => {
+test.describe('the rig honesty contract', () => {
   test('skip-class lines dedupe per run and flush the repeats', () => {
     const skipDedupe = makeSkipDedupe();
     const line = () => `  task 'Initial Login' skipped - the flow moved on`;

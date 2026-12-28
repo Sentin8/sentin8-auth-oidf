@@ -39,7 +39,7 @@ type CibaClient = any;
 // The per-cell CIBA client reader: the private_key_jwt cells read the
 // jwks clients (client_id(ciba) + private_jwks(ciba)); the mtls cells
 // read the self-signed cert clients (client_id(ciba-mtls-main) + the
-// ciba_mtls_* sections, OIDF-ALL-1).
+// ciba_mtls_* sections).
 function seededCibaClients(authType: 'private_key_jwt' | 'mtls' = 'private_key_jwt'): { client: CibaClient; client2: CibaClient; mtls?: { cert: string; key: string; ca?: string }; mtls2?: { cert: string; key: string; ca?: string } } | null {
   const seedOut = process.env.OIDF_SEED_OUT ?? seedOutPath();
   if (!existsSync(seedOut)) return null;
@@ -129,7 +129,7 @@ const BASE_VARIANT = {
   fapi_ciba_profile: 'plain_fapi',
   client_registration: 'static_client',
 };
-// The FULL 4-cell catalog matrix (OIDF-ALL-1): ciba_mode (poll|ping) x
+// The FULL 4-cell catalog matrix ciba_mode (poll|ping) x
 // client_auth_type (private_key_jwt|mtls).
 const CELLS = [
   { ...BASE_VARIANT, client_auth_type: 'private_key_jwt', ciba_mode: 'poll' },

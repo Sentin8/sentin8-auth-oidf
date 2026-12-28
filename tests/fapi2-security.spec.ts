@@ -203,7 +203,7 @@ function seededFapiMtlsClients(crossDpop: boolean, includeOpenid = true): { clie
 const FAPI2_BASE = {
   fapi_profile: 'plain_fapi',
 };
-// The FULL catalog matrix (OIDF-ALL-1): sender_constrain (mtls|dpop) x
+// The FULL catalog matrix sender_constrain (mtls|dpop) x
 // client_auth_type (private_key_jwt|mtls) + the plain_oauth variant of
 // the primary cells (the catalog's FAPI2SP cells: MTLS+MTLS,
 // MTLS+DPoP, private key+MTLS, private key+DPoP, OpenID Connect,
@@ -295,7 +295,7 @@ test('FAPI2 Security Profile - run every module-variant to terminal', async ({ b
       // long-sleep modules a 1080s window (600 sleep + browser rounds
       // + variant-creation/polling margin; battery-11: 960s proved ZERO
       // margin on the last variant block - the harness returned WAITING
-      // with auth already past the PAR push), F2EXPURI-1.
+      // with auth already past the PAR push),.
       const driveMs = /expired-request_uri/i.test(m.testModule) ? 1080_000 : undefined;
       const run = await runModule(suiteApi, browser, cellPlan, m.testModule,
         { ...config, ...cellClients, browser: browserAutomationFor(m.testModule) },
