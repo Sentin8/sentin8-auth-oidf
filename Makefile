@@ -10,8 +10,8 @@
 #
 # Prerequisites (rig bootstrap, auth DESIGN §9a.2):
 #   make -C .. start-conformance  # platform fleet in the rig posture
-#                                 # (classical TLS + FAPI ciphers + self-signed
-#                                 # client certs - no .env edit needed)
+#                                 # (FAPI ciphers + self-signed client certs
+#                                 # - no .env edit needed)
 #   make -C .. conformance-up     # suite stack (this target implies the above)
 #   make -C .. conformance-seed
 #   pnpm install && pnpm run install-browsers (once)

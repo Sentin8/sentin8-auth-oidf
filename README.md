@@ -113,7 +113,7 @@ stays PENDING at the plan gate.
 
 ```bash
 # tree root (sentin8/) - the rig posture ships from the target itself
-# (classical TLS + FAPI ciphers + self-signed client certs; no .env edit)
+# (FAPI ciphers + self-signed client certs; no .env edit)
 make start-conformance   # platform fleet in the rig posture
 make conformance-up      # suite stack (mongo + server + nginx)
 make conformance-seed    # cert tenant: org/env/user/clients (no SQL)
